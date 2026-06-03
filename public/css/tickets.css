@@ -1,0 +1,566 @@
+/* ============================================================
+   tickets.css — TravelEase My Tickets Premium Stylesheet
+   ============================================================ */
+
+/* Header */
+.tickets-header {
+    margin-bottom: 35px;
+}
+
+.tickets-header h1 {
+    font-size: 1.95rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.tickets-header p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+}
+
+/* Alerts */
+.alert-banner {
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
+    margin-bottom: 24px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideDown 0.3s ease;
+    transition: opacity 0.5s ease;
+}
+
+.success-banner {
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--accent-emerald);
+    border-left: 4px solid var(--accent-emerald);
+}
+
+.error-banner {
+    background: rgba(244, 63, 94, 0.08);
+    color: var(--accent-rose);
+    border-left: 4px solid var(--accent-rose);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Grid Layout */
+.tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* Ticket Card */
+.ticket-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s;
+}
+
+.ticket-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.ticket-card.cancelled {
+    opacity: 0.75;
+}
+
+.ticket-card.cancelled .ticket-img-wrap img {
+    filter: grayscale(100%) blur(1px);
+}
+
+/* Ticket Image Wrap */
+.ticket-img-wrap {
+    position: relative;
+    height: 160px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.ticket-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ticket-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-white);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ticket-badge.hotel {
+    background: rgba(245, 158, 11, 0.7);
+}
+
+.ticket-badge.flight {
+    background: rgba(59, 130, 246, 0.7);
+}
+
+/* Card Body */
+.ticket-card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.ticket-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.ticket-meta .date {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-indicator {
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-indicator.success {
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--accent-emerald);
+}
+
+.status-indicator.cancelled {
+    background: rgba(244, 63, 94, 0.08);
+    color: var(--accent-rose);
+}
+
+.ticket-card-body h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.ticket-card-body .details {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.ticket-card-body .details strong {
+    color: var(--accent-emerald);
+    font-weight: 700;
+}
+
+/* Actions */
+.ticket-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.btn-ticket-detail {
+    flex-grow: 1;
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--accent-blue);
+    border: none;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-ticket-detail:hover {
+    background: var(--accent-blue);
+    color: var(--text-white);
+}
+
+.btn-ticket-cancel {
+    background: rgba(244, 63, 94, 0.08);
+    color: var(--accent-rose);
+    border: none;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-ticket-cancel:hover {
+    background: var(--accent-rose);
+    color: var(--text-white);
+}
+
+/* Empty State Card */
+.empty-state-card {
+    grid-column: 1 / -1;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 80px 40px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0,0,0,0.01);
+}
+
+.empty-state-card i {
+    font-size: 3.5rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.empty-state-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.empty-state-card p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 25px;
+}
+
+.btn-browse-dest {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--grad-blue);
+    color: var(--text-white);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-glow-blue);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-browse-dest:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.35);
+}
+
+/* ============================================================
+   Boarding Pass E-Ticket Modal
+   ============================================================ */
+.boarding-pass {
+    background: var(--bg-card);
+    width: 100%;
+    max-width: 460px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 30px 60px rgba(15, 23, 42, 0.25);
+    position: relative;
+    transform: translateY(30px) scale(0.95);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.modal-overlay.open .boarding-pass {
+    transform: translateY(0) scale(1);
+}
+
+.boarding-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: var(--text-white);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    z-index: 10;
+    transition: all 0.25s;
+}
+
+.boarding-close:hover {
+    background: var(--accent-rose);
+    transform: rotate(90deg);
+}
+
+/* Boarding Header */
+.boarding-header {
+    background: var(--sidebar-bg);
+    color: var(--text-white);
+    padding: 28px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.boarding-header .branding {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.boarding-header .branding i {
+    font-size: 1.25rem;
+    color: #60a5fa;
+}
+
+.boarding-header .branding h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.boarding-header .branding h3 span {
+    color: #60a5fa;
+}
+
+.boarding-title {
+    text-align: right;
+}
+
+.boarding-title h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.boarding-title .class-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-top: 2px;
+}
+
+/* Destinations row CGK - DPS */
+.boarding-dest-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    background: #ffffff;
+}
+
+.airport-code h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1;
+}
+
+.airport-code p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+.airport-code.dest {
+    text-align: right;
+}
+
+.flight-path {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 0 20px;
+}
+
+.flight-path i {
+    font-size: 1.2rem;
+    color: var(--accent-blue);
+    z-index: 2;
+    background: #fff;
+    padding: 0 10px;
+}
+
+.flight-path .line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: dashed var(--text-light);
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.3;
+}
+
+/* Details Grid */
+.boarding-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 24px;
+    padding: 0 30px 28px 30px;
+    background: #ffffff;
+}
+
+.detail-block span {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.detail-block h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* Divider Notches */
+.boarding-divider {
+    height: 20px;
+    position: relative;
+    background: #ffffff;
+}
+
+.boarding-divider::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    border-top: 2px dashed #e2e8f0;
+}
+
+.left-notch, .right-notch {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.4); /* Matches modal overlay */
+    position: absolute;
+    top: 0;
+}
+
+.left-notch {
+    left: -10px;
+    box-shadow: inset -5px 0 8px rgba(0,0,0,0.03);
+}
+
+.right-notch {
+    right: -10px;
+    box-shadow: inset 5px 0 8px rgba(0,0,0,0.03);
+}
+
+/* Footer Section */
+.boarding-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px 30px 30px;
+    background: #fafafb;
+    border-top: 1px solid rgba(0, 0, 0, 0.01);
+}
+
+.payment-info span {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.payment-info h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-emerald);
+}
+
+.barcode-wrap {
+    text-align: center;
+}
+
+.barcode-wrap i {
+    font-size: 2.6rem;
+    color: var(--text-main);
+    display: block;
+    letter-spacing: 2px;
+}
+
+.barcode-wrap p {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+.qrcode-wrap {
+    font-size: 2.2rem;
+    color: var(--text-main);
+}
+
+/* Add custom animations for cancelled boarding pass */
+.boarding-pass.cancelled-ticket .boarding-header {
+    background: #475569;
+}
+.boarding-pass.cancelled-ticket #boardingStatus {
+    color: var(--accent-rose);
+}
+.boarding-pass.cancelled-ticket #boardingSeat {
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+.boarding-pass.cancelled-ticket .flight-path i {
+    color: #475569;
+}
+.boarding-pass.cancelled-ticket #boardingType {
+    color: #cbd5e1;
+}

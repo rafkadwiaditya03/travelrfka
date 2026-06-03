@@ -1,0 +1,97 @@
+/* ============================================================
+   history.css — TravelEase History Page Premium Stylesheet
+   ============================================================ */
+
+/* Header */
+.history-header {
+    margin-bottom: 35px;
+}
+
+.history-header h1 {
+    font-size: 1.95rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.history-header p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+}
+
+/* History Card Container */
+.history-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.history-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 15px;
+}
+
+.history-table-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.filter-controls span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Transaction Info Column */
+.tx-info-col {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.tx-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+
+.tx-circle.topup {
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--accent-emerald);
+}
+
+.tx-circle.refund {
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--accent-blue);
+}
+
+.tx-circle.payment {
+    background: rgba(244, 63, 94, 0.08);
+    color: var(--accent-rose);
+}
+
+.tx-desc-text {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Hover effects for rows */
+.tx-row {
+    transition: background-color 0.2s;
+}
+
+.tx-row:hover {
+    background-color: rgba(248, 250, 252, 0.9);
+}
